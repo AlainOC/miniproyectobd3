@@ -1,0 +1,130 @@
+================================================================================
+        COMMUNITY 360 - PIPELINE ETL REPRODUCIBLE (ESQUEMA NORMALIZADO)
+        Inicio: 2026-11-24 18:52:14
+================================================================================
+• Cargando datos crudos desde 'comunidad_virtual_usuarios.csv' y 'comunidad_virtual_1000_interacciones.csv'...
+
+================================================================================
+ETAPA 1: ELIMINACIÓN DE DUPLICADOS
+================================================================================
+• Usuarios iniciales:                1068
+  - Duplicados detectados y eliminados: 0 (por id_usuario o alias)
+  - Usuarios restantes:                1068
+• Interacciones iniciales:           1000
+  - Duplicados detectados y eliminados: 0 (por id_interaccion)
+  - Interacciones restantes:           1000
+
+================================================================================
+ETAPA 2: NORMALIZACIÓN DE VALORES VACÍOS Y NULOS
+================================================================================
+• Interacciones de tipo 'reaccion' con texto nulo normalizadas: 144
+  (Se aseguró consistencia: texto = None, longitud_texto = 0)
+
+--- Conteo de valores nulos por columna en 'usuarios' ---
+  - latitud                  :   275 nulos (25.7%)
+  - longitud                 :   275 nulos (25.7%)
+
+--- Conteo de valores nulos por columna en 'interacciones' ---
+  - texto                    :   144 nulos (14.4%)
+  - pais                     :   173 nulos (17.3%)
+  - estado                   :   173 nulos (17.3%)
+  - ciudad                   :   173 nulos (17.3%)
+  - etiquetas                :   231 nulos (23.1%)
+
+================================================================================
+ETAPA 3: ESTANDARIZACIÓN DE FECHAS, CATEGORÍAS Y FORMATOS
+================================================================================
+• Fechas de usuarios convertidas exitosamente a formato ISO (YYYY-MM-DD).
+• Categorías 'estatus' y 'consentimiento_datos' normalizadas a minúsculas.
+• Timestamps de interacciones homologados a formato ISO-8601 UTC.
+• Categorías 'tipo', 'tema' e 'idioma' normalizadas a minúsculas.
+• Campo 'etiquetas' convertido a listas nativas: 769 registros con etiquetas.
+  Ejemplo de etiquetas parseadas:
+    - I0000410: ['arte']
+    - I0004507: ['humor', 'musica', 'aviso']
+
+================================================================================
+ETAPA 4: VALIDACIÓN ESTRICTA DE TIPOS DE DATOS
+================================================================================
+• Usuarios validados: 1068 de 1068 (descartados por tipo: 0)
+• Interacciones validadas: 1000 de 1000 (descartadas por tipo: 0)
+• Validación de rangos:
+  - sentimiento_promedio en usuarios: min=-0.768, max=1.000 (Rango [-1, 1] OK)
+  - sentimiento en interacciones:     min=-0.900, max=0.950 (Rango [-1, 1] OK)
+  - es_artista booleano: True=288, False=780
+
+================================================================================
+ETAPA 5: VERIFICACIÓN DE INTEGRIDAD REFERENCIAL (ID_USUARIO)
+================================================================================
+• Total de interacciones analizadas:     1000
+• Interacciones VÁLIDAS (clave foránea):  207 (20.7%)
+• Interacciones HUÉRFANAS (rechazadas):   793 (79.3%)
+  => Las interacciones huérfanas serán resguardadas en 'output/cuarentena_interacciones_rechazadas.csv'.
+  Ejemplos de id_usuario inexistentes detectados: ['U005764', 'U002888', 'U002654', 'U002878', 'U001356']
+
+================================================================================
+ETAPA 6: REGLA OBLIGATORIA DE PRIVACIDAD (CONSENTIMIENTO_DATOS == 'NO')
+================================================================================
+• Usuarios con consentimiento_datos == 'no': 171
+  - Campos anonimizados (NULL): pais, estado, ciudad, latitud, longitud, zona_horaria (id_ubicacion = NULL)
+• Interacciones válidas de usuarios sin consentimiento: 26
+  - Campos anonimizados (NULL): pais, estado, ciudad (id_ubicacion = NULL)
+
+--- Ejemplo de registro de usuario anonimizado en consola ---
+  ID Usuario:           U000004
+  Alias:                AshCh'a30
+  Consentimiento datos: no
+  Pais                  : None (NULL)
+  Estado                : None (NULL)
+  Ciudad                : None (NULL)
+  Latitud               : None (NULL)
+  Longitud              : None (NULL)
+  Zona horaria          : None (NULL)
+
+================================================================================
+ETAPA 7: GENERACIÓN DE ARCHIVOS DEPURADOS LOCALES
+================================================================================
+• Archivo generado: output\usuarios_depurados.csv (1068 registros, 168.9 KB)
+• Archivo generado: output\interacciones_depuradas.csv (207 registros, 36.3 KB)
+• Archivo generado: output\cuarentena_interacciones_rechazadas.csv (793 registros, 138.1 KB)
+
+--- Resumen consolidado antes y después del procesamiento ---
+  - Usuarios brutos:             1068
+  - Usuarios duplicados:         0
+  - Usuarios anonimizados:       171
+  - Usuarios limpios finales:    1068
+  - Interacciones brutas:        1000
+  - Interacciones duplicadas:    0
+  - Interacciones huérfanas:     793 (en cuarentena)
+  - Interacciones anonimizadas:  26
+  - Interacciones válidas cargables: 207
+• Bitácora registrada en: output\bitacora_etl.txt
+
+================================================================================
+ETAPA 8: CARGA AL ESQUEMA NORMALIZADO EN POSTGRESQL (RENDER)
+================================================================================
+• Conectando a PostgreSQL en Render con sslmode='require'...
+• Verificando tablas 'ubicaciones', 'usuarios' e 'interacciones'...
+
+--- Paso A: Carga de ubicaciones únicas ---
+• Combinaciones únicas extraídas del ETL: 21
+• Mapa de ubicaciones cargado en memoria: 21 registros
+
+--- Paso B: Carga de usuarios normalizados ---
+• Usuarios enviados para inserción: 1068 (con id_ubicacion NULL por privacidad/sin dato: 171)
+
+--- Paso C: Carga de interacciones con detalles JSONB ---
+• Interacciones enviadas para inserción: 207 (con id_ubicacion NULL: 26)
+• Transacción confirmada (COMMIT exitoso).
+
+--- Confirmación de carga en PostgreSQL (Esquema Normalizado) ---
+  ✓ Total de registros en tabla 'ubicaciones':   21
+  ✓ Total de registros en tabla 'usuarios':      1068
+  ✓ Total de registros en tabla 'interacciones': 207
+
+[ÉXITO] ¡Carga al esquema normalizado en Render completada exitosamente!
+• Conexión a PostgreSQL cerrada limpiamente.
+
+================================================================================
+Pipeline ETL finalizado en 3.67 segundos.
+================================================================================
