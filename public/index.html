@@ -842,9 +842,21 @@
     }
 
     .data-source-live {
-      border-color: rgba(33, 200, 209, 0.25);
-      background: rgba(33, 200, 209, 0.1);
-      color: #70e0e1;
+      gap: 5px;
+      border-color: transparent;
+      background: transparent;
+      color: #63df8f;
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    .data-source-live::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      content: '';
+      animation: soft-pulse 2s ease-out infinite;
     }
 
     .history-grid {
@@ -870,7 +882,7 @@
     .privacy-value {
       display: block;
       color: var(--text-primary);
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 700;
       line-height: 1.2;
     }
@@ -879,7 +891,7 @@
       display: block;
       margin-top: 6px;
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .country-map {
@@ -1151,8 +1163,8 @@
     .active-rate-ring {
       position: relative;
       display: grid;
-      width: 66px;
-      height: 66px;
+      width: 96px;
+      height: 96px;
       place-items: center;
       border-radius: 50%;
       background: conic-gradient(from -90deg, #24cbd3 0%, #c454d1 var(--active-rate, 0%), rgba(174, 190, 208, 0.14) var(--active-rate, 0%) 100%);
@@ -1170,7 +1182,7 @@
       position: relative;
       z-index: 1;
       color: #f0f3f8;
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 700;
     }
 
@@ -1822,7 +1834,7 @@
         <div class="kpi-card">
           <div class="kpi-header">
             <div>
-              <div class="kpi-label">Total Interacciones <span class="data-source data-source-live">WebSocket · En vivo</span></div>
+              <div class="kpi-label">Total Interacciones <span class="data-source data-source-live">EN VIVO</span></div>
               <div id="kpiTotalInteracciones" class="kpi-value">0</div>
             </div>
             <div class="kpi-icon kpi-icon-blue">
@@ -1835,7 +1847,7 @@
         <div class="kpi-card">
           <div class="kpi-header">
             <div>
-              <div class="kpi-label">Sentimiento Promedio <span class="data-source data-source-live">WebSocket · En vivo</span></div>
+              <div class="kpi-label">Sentimiento Promedio <span class="data-source data-source-live">EN VIVO</span></div>
               <div id="kpiSentimiento" class="kpi-value">0.00</div>
             </div>
             <div class="kpi-icon kpi-icon-amber">
@@ -1903,7 +1915,7 @@
             </div>
             <div class="chart-badges">
               <span id="activityPeriodBadge" class="chart-badge">Últimos 7 días</span>
-              <span class="data-source data-source-live">WebSocket · En vivo</span>
+              <span class="data-source data-source-live">EN VIVO</span>
             </div>
           </div>
           <div class="chart-container chart-container-featured">
@@ -1917,7 +1929,7 @@
               <i class="bi bi-broadcast"></i>
               Distribución por Canal
             </div>
-            <span class="data-source data-source-live">WebSocket · En vivo</span>
+            <span class="data-source data-source-live">EN VIVO</span>
           </div>
           <div class="channel-summary-grid">
             <div class="channel-spotlight">
@@ -1940,7 +1952,7 @@
               <i class="bi bi-tags"></i>
               Interacciones por Tema
             </div>
-            <span class="data-source data-source-live">WebSocket · En vivo</span>
+            <span class="data-source data-source-live">EN VIVO</span>
           </div>
           <div class="chart-container">
             <canvas id="chartTema"></canvas>
@@ -1953,7 +1965,7 @@
               <i class="bi bi-layers"></i>
               Interacciones por Tipo
             </div>
-            <span class="data-source data-source-live">WebSocket · En vivo</span>
+            <span class="data-source data-source-live">EN VIVO</span>
           </div>
           <div class="chart-container">
             <canvas id="chartTipo"></canvas>
@@ -1966,7 +1978,7 @@
               <i class="bi bi-graph-up"></i>
               Sentimiento por Tema
             </div>
-            <span class="data-source data-source-live">WebSocket · En vivo</span>
+            <span class="data-source data-source-live">EN VIVO</span>
           </div>
           <div class="chart-container">
             <canvas id="chartSentimientoTema"></canvas>
@@ -1991,7 +2003,7 @@
               <i class="bi bi-clock"></i>
               Últimas Interacciones
             </div>
-            <div class="table-subtitle">Últimos 20 registros <span class="data-source data-source-live">WebSocket · En vivo</span></div>
+            <div class="table-subtitle">Últimos 20 registros <span class="data-source data-source-live">EN VIVO</span></div>
           </div>
           <div class="table-tools">
             <label class="interaction-search">
